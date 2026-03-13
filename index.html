@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI Stenio Lopes — Cursos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="imagens/logoooo.png" alt="SENAI Stenio Lopes" class="logo"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Barlow Condensed,sans-serif;font-weight:900;font-size:18px;color:#003087;letter-spacing:1px;\'>SENAI</span>'">
+    </div>
+    <nav>
+      <a href="#hero">Início</a>
+      <a href="#cursos">Cursos</a>
+    </nav>
+    <div class="header-search-wrap" id="header-search-wrap">
+      <div class="search-icon-wrap">🔍</div>
+      <input type="text" id="header-search" class="header-search-input" placeholder="Buscar cursos…"
+        autocomplete="off"
+        onfocus="showSearchDropdown()"
+        oninput="handleSearchInput(this.value)"
+        onkeydown="handleSearchKey(event)">
+      <div class="search-dropdown" id="search-dropdown">
+        <div class="dropdown-label">Todos os cursos</div>
+        <div id="dropdown-list" class="dropdown-list"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-particles" id="hero-particles"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">✦ SENAI Stenio Lopes — Campina Grande</span>
+      <h1>Explore os cursos<br>do <span>Stenio Lopes</span></h1>
+      <p>Conheça todas as formações técnicas e de qualificação disponíveis aqui na unidade. Selecione um curso para acessar informações completas e dados atuais do mercado de trabalho.</p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <strong id="counter-cursos">0</strong>
+          <span>cursos disponíveis</span>
+        </div>
+        <div class="stat-card">
+          <strong>5</strong>
+          <span>áreas de formação</span>
+        </div>
+        <div class="stat-card">
+          <strong>95%</strong>
+          <span>empregabilidade</span>
+        </div>
+      </div>
+      <button class="btn-explore" onclick="document.getElementById('cursos').scrollIntoView({behavior:'smooth'})">
+        Explorar Cursos <span class="btn-arrow">↓</span>
+      </button>
+    </div>
+
+    <div class="hero-carousel-area">
+      <div class="carousel-frame">
+        <div class="carousel-track" id="carousel-track">
+          <div class="carousel-slide">
+            <img src="https://www.fiepb.com.br/wp-content/uploads/2021/08/senai-stenio-lopes.jpg" alt="Fachada SENAI Stenio Lopes" onerror="this.parentElement.classList.add('no-img')">
+            <div class="slide-caption">Fachada — SENAI Stenio Lopes</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://www.fiepb.com.br/wp-content/uploads/2021/08/senai-stenio-lopes-lab.jpg" alt="Laboratório SENAI Stenio Lopes" onerror="this.parentElement.classList.add('no-img')">
+            <div class="slide-caption">Laboratórios modernos de prática</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://www.fiepb.com.br/wp-content/uploads/2021/08/senai-stenio-lopes-campus.jpg" alt="Campus SENAI Stenio Lopes" onerror="this.parentElement.classList.add('no-img')">
+            <div class="slide-caption">Campus — Campina Grande, PB</div>
+          </div>
+          <div class="carousel-slide">
+            <img src="https://www.fiepb.com.br/wp-content/uploads/2021/08/senai-stenio-lopes-aula.jpg" alt="Aulas SENAI Stenio Lopes" onerror="this.parentElement.classList.add('no-img')">
+            <div class="slide-caption">Formação prática e de excelência</div>
+          </div>
+        </div>
+        <button class="carousel-btn carousel-prev" onclick="carouselStep(-1)" aria-label="Anterior">‹</button>
+        <button class="carousel-btn carousel-next" onclick="carouselStep(1)" aria-label="Próximo">›</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+        <div class="carousel-tag">📍 Campina Grande — PB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÇÃO CURSOS -->
+<section id="cursos" class="section-cursos">
+  <div class="section-header">
+    <h2>Cursos da <span>Stenio Lopes</span></h2>
+    <p>Selecione uma área para explorar os cursos oferecidos aqui na unidade.</p>
+  </div>
+
+  <div class="tabs-bar" id="tabs-bar">
+    <button class="tab-btn"        data-tab="all"        onclick="switchTab(this)">🗂️ Todos os Cursos</button>
+    <button class="tab-btn active" data-tab="eletro"     onclick="switchTab(this)">⚡ Eletroeletrônica</button>
+    <button class="tab-btn"        data-tab="metal"      onclick="switchTab(this)">⚙️ Metalmecânica</button>
+    <button class="tab-btn"        data-tab="ti"         onclick="switchTab(this)">💻 Tecnologia da Informação</button>
+    <button class="tab-btn"        data-tab="refrig"     onclick="switchTab(this)">❄️ Refrigeração</button>
+    <button class="tab-btn"        data-tab="automacao"  onclick="switchTab(this)">🤖 Automação</button>
+  </div>
+
+  <!-- FILTROS — agora filtram pelo atributo data-tipo no card -->
+  <div class="filters-row">
+    <span class="filter-label">Modalidade:</span>
+    <button class="filter-chip active" onclick="toggleFilter(this,'todos')">Todos</button>
+    <button class="filter-chip" onclick="toggleFilter(this,'tecnico')">Técnico</button>
+    <button class="filter-chip" onclick="toggleFilter(this,'qualificacao')">Qualificação</button>
+    <button class="filter-chip" onclick="toggleFilter(this,'aperfeicoamento')">Aperfeiçoamento</button>
+    <button class="filter-chip" onclick="toggleFilter(this,'ead')">EAD</button>
+  </div>
+
+  <div id="tab-all"      class="tab-panel"><div class="courses-grid" id="grid-all"></div></div>
+  <div id="tab-eletro"    class="tab-panel active"><div class="courses-grid" id="grid-eletro"></div></div>
+  <div id="tab-metal"     class="tab-panel"><div class="courses-grid" id="grid-metal"></div></div>
+  <div id="tab-ti"        class="tab-panel"><div class="courses-grid" id="grid-ti"></div></div>
+  <div id="tab-refrig"    class="tab-panel"><div class="courses-grid" id="grid-refrig"></div></div>
+  <div id="tab-automacao" class="tab-panel"><div class="courses-grid" id="grid-automacao"></div></div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo-wrap footer-logo-wrap">
+      <img src="imagens/logoooo.png" alt="SENAI Stenio Lopes" class="logo footer-logo"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Barlow Condensed,sans-serif;font-weight:900;font-size:16px;color:#003087;\'>SENAI</span>'">
+    </div>
+    <div class="footer-info">
+      <strong>SENAI Stenio Lopes</strong> — Campina Grande, Paraíba
+      <span>Portal informativo dos cursos da unidade. Conteúdo exclusivo para alunos e interessados.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MASCOTE FLUTUANTE -->
+<div class="mascot-float" id="mascot-float">
+  <div class="float-bubble" id="float-bubble">
+    Clique em um curso para ver informações detalhadas e dados do mercado! 📡
+  </div>
+  <svg class="float-body-svg" id="mascot-btn" onclick="toggleMascot()" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="75" cy="292" rx="20" ry="10" fill="#e8521a"/>
+    <ellipse cx="125" cy="292" rx="20" ry="10" fill="#e8521a"/>
+    <rect x="64" y="258" width="22" height="36" rx="10" fill="#1a2a5e"/>
+    <rect x="114" y="258" width="22" height="36" rx="10" fill="#1a2a5e"/>
+    <ellipse cx="100" cy="218" rx="58" ry="48" fill="#003087"/>
+    <path d="M58 195 Q100 175 142 195 L142 238 Q100 258 58 238 Z" fill="#0047b8"/>
+    <rect x="78" y="205" width="44" height="18" rx="5" fill="#e8521a"/>
+    <text x="100" y="218" text-anchor="middle" font-family="Arial Black" font-size="9" font-weight="900" fill="white">SENAI</text>
+    <path d="M56 203 Q28 218 22 248" stroke="#003087" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <path d="M144 203 Q172 218 178 248" stroke="#003087" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <ellipse cx="22" cy="251" rx="13" ry="11" fill="#f5c8a0"/>
+    <ellipse cx="178" cy="251" rx="13" ry="11" fill="#f5c8a0"/>
+    <rect x="88" y="163" width="24" height="20" rx="9" fill="#f5c8a0"/>
+    <ellipse cx="100" cy="140" rx="48" ry="50" fill="#f5c8a0"/>
+    <path d="M55 127 Q57 74 100 72 Q143 74 145 127 Q132 112 100 110 Q68 112 55 127Z" fill="#3d2400"/>
+    <ellipse cx="82" cy="133" rx="10" ry="11" fill="white"/>
+    <ellipse cx="118" cy="133" rx="10" ry="11" fill="white"/>
+    <ellipse class="float-pupil" cx="84" cy="135" rx="6" ry="7" fill="#003087"/>
+    <ellipse class="float-pupil" cx="120" cy="135" rx="6" ry="7" fill="#003087"/>
+    <circle cx="86" cy="132" r="2.5" fill="white"/>
+    <circle cx="122" cy="132" r="2.5" fill="white"/>
+    <path d="M72 118 Q82 113 93 119" stroke="#3d2400" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M107 119 Q118 113 128 118" stroke="#3d2400" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M96 146 Q100 154 104 146" stroke="#d4956a" stroke-width="1.8" fill="none"/>
+    <path d="M86 161 Q100 171 114 161" stroke="#c0724a" stroke-width="3" fill="none" stroke-linecap="round" id="float-mouth"/>
+    <ellipse cx="72" cy="156" rx="11" ry="7" fill="rgba(220,100,80,0.22)"/>
+    <ellipse cx="128" cy="156" rx="11" ry="7" fill="rgba(220,100,80,0.22)"/>
+    <path d="M55 114 Q57 70 100 67 Q143 70 145 114 Q132 104 100 102 Q68 104 55 114Z" fill="#e8521a"/>
+    <rect x="50" y="112" width="100" height="11" rx="5" fill="#c73f0a"/>
+  </svg>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <span class="modal-icon" id="modal-icon">📘</span>
+      <div class="modal-title-wrap">
+        <h3 id="modal-title">Curso</h3>
+        <span class="modal-tag" id="modal-tag"></span>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open')">✕</button>
+    </div>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="modal-grid" id="modal-grid"></div>
+    <div class="market-panel">
+      <div class="market-header">
+        <span class="market-title">📡 Mercado de Trabalho</span>
+        <span class="live-badge">● AO VIVO</span>
+      </div>
+      <div class="market-body" id="market-body">
+        <div class="market-loading" id="market-loading">
+          <div class="spinner"></div>
+          <span>Consultando dados do mercado de trabalho…</span>
+        </div>
+        <div id="market-result" class="market-result" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="search-overlay" id="search-overlay" onclick="hideSearchDropdown()"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
